@@ -1,0 +1,115 @@
+/* Cosmic Cyber - Custom Theme */
+
+:root {
+    --cosmic-blue: #668cff;
+    --cosmic-purple: #a18cff;
+    --cosmic-border: rgba(145, 170, 255, 0.18);
+}
+
+/* 深色模式背景 */
+[data-theme="dark"] body {
+    background: radial-gradient(
+        ellipse at top,
+        #1a2340 0%,
+        #0b1026 50%,
+        #080c1c 100%
+    );
+}
+
+/* 文章及側邊欄卡片 */
+[data-theme="dark"] .article-inner,
+[data-theme="dark"] .widget {
+    background-color: rgba(22, 30, 53, 0.94);
+    border: 1px solid var(--cosmic-border);
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* 淺色模式卡片 */
+[data-theme="light"] .article-inner,
+[data-theme="light"] .widget {
+    border: 1px solid var(--cosmic-border);
+    border-radius: 16px;
+}
+
+/* 卡片互動 */
+.article-inner,
+.widget {
+    transition: box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.article-inner:hover,
+.widget:hover {
+    border-color: rgba(161, 140, 255, 0.5);
+    box-shadow: 0 4px 24px rgba(102, 140, 255, 0.16);
+}
+
+/* 導覽列毛玻璃效果 */
+#header-nav {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* 文字選取 */
+::selection {
+    background: #7666ce;
+    color: #ffffff;
+}
+
+/* 圖片圓角 */
+.article-entry img {
+    border-radius: 10px;
+}
+
+/* 程式碼區塊 */
+.article-entry pre,
+.article-entry figure.highlight {
+    border-radius: 12px;
+}
+
+/* 連結互動 */
+a {
+    transition: color 0.25s ease;
+}
+
+/* 捲動軸 */
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+        #668cff,
+        #a18cff
+    );
+    border-radius: 10px;
+}
+
+/* 尊重使用者的減少動畫設定 */
+@media (prefers-reduced-motion: reduce) {
+    .article-inner,
+    .widget,
+    a {
+        transition: none;
+    }
+/* 深色導覽列 */
+[data-theme="dark"] #header-nav {
+    background: rgba(11, 16, 38, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(161, 140, 255, 0.2);
+}
+
+/* 導覽列文字 */
+[data-theme="dark"] #header-nav a {
+    color: #DCE5FF;
+}
+
+/* 滑鼠懸浮光暈 */
+[data-theme="dark"] #header-nav a:hover {
+    color: #A18CFF;
+    text-shadow: 0 0 10px rgba(161, 140, 255, 0.6);
+}
+}
